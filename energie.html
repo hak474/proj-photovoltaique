@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Étude énergétique | Projet Photovoltaïque</title>
+<style>
+:root{--bg:#000;--text:#ebe8e1;--mut:#8d929b;--line:#22252b;--grid:#14161a;--acc:#d9b25f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.65 system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 8%;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:2px;text-decoration:none}
+nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-size:14px;padding-bottom:4px;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{color:var(--text);border-color:var(--acc)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:90px 8%;border-bottom:1px solid var(--line);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/64px 64px}
+h1{font:400 clamp(40px,7vw,84px)/1.05 Georgia,serif;max-width:12ch}
+.hero p{color:var(--mut);max-width:46ch;margin-top:22px}
+.gift{font-size:clamp(72px,12vw,150px);line-height:1;text-decoration:none;padding:28px;border:1px solid var(--line);background:var(--bg);transition:transform .25s,border-color .25s}
+.gift:hover{transform:rotate(-8deg) scale(1.08);border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:36px 8%;border-bottom:1px solid var(--line)}
+h2{font:400 26px/1.2 Georgia,serif}
+.row p{color:var(--mut);max-width:62ch}
+footer{padding:32px 8%;color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:hover{transform:none}}
+@media(max-width:700px){header{flex-direction:column}nav{text-align:center}nav a{margin:0 9px;display:inline-block}.hero{flex-direction:column-reverse;align-items:flex-start;padding:60px 8%}.row{grid-template-columns:1fr;gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">PROJET / ÉNERGIE</a>
+  <nav>
+      <a href="projet.html">Le projet</a>
+      <a href="implantation.html">Implantation</a>
+      <a class="active" href="energie.html">Énergie</a>
+      <a href="faisabilite.html">Faisabilité</a>
+      <a href="equipe.html">L'équipe</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Étude énergétique</h1>
+      <p>Comment les panneaux produisent de l'électricité, et combien.</p>
+    </div>
+    <a class="gift" href="cadeau.html" aria-label="Ouvrir le cadeau">🎁</a>
+  </div>
+  <section class="row">
+    <h2>Fonctionnement</h2>
+    <p>À compléter : principe de l'effet photovoltaïque et composants de l'installation.</p>
+  </section>
+  <section class="row">
+    <h2>Production estimée</h2>
+    <p>À compléter : puissance installée, ensoleillement local et production annuelle en kWh.</p>
+  </section>
+  <section class="row">
+    <h2>Consommation du lycée</h2>
+    <p>À compléter : part de la consommation que l'installation pourrait couvrir.</p>
+  </section>
+</main>
+<footer>Projet photovoltaïque — dossier architectural</footer>
+</body>
+</html>
