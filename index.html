@@ -1,0 +1,180 @@
+<!DOCTYPE.html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projet architectural d'installation de panneaux photovoltaïques au lycée.">
+  <title>Projet Photovoltaïque | Dossier architectural</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #26332d;
+      background: #f7f8f5;
+      line-height: 1.6;
+    }
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e1e6df;
+    }
+    .logo { font-weight: bold; letter-spacing: 2px; }
+    nav a {
+      color: #34473c;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+    .hero {
+      min-height: 520px;
+      padding: 110px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #e8eee8;
+    }
+    .tag {
+      color: #58765e;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      max-width: 800px;
+      font-weight: normal;
+    }
+    .hero p {
+      max-width: 560px;
+      margin-top: 25px;
+      color: #647168;
+      font-size: 17px;
+    }
+    section { padding: 85px 10%; }
+    .section-label {
+      color: #718675;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+    .intro { max-width: 650px; color: #68746c; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border: 1px solid #e5e9e3;
+      min-height: 175px;
+    }
+    .number { color: #849987; font-size: 13px; }
+    .card h3 { margin: 15px 0 8px; font-size: 18px; }
+    .card p { color: #788078; font-size: 14px; }
+    .placeholder {
+      margin-top: 35px;
+      padding: 30px;
+      background: #eef1ec;
+      color: #788078;
+      font-size: 14px;
+    }
+    footer {
+      padding: 35px 10%;
+      background: #263b30;
+      color: #e8eee8;
+      font-size: 13px;
+    }
+    @media(max-width: 650px) {
+      header { flex-direction: column; gap: 15px; }
+      nav a { margin: 0 8px; }
+      .hero { padding: 80px 8%; }
+      section { padding: 60px 8%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PROJET / ÉNERGIE</div>
+    <nav>
+      <a href="#projet">Le projet</a>
+      <a href="#etudes">Les études</a>
+      <a href="#equipe">L'équipe</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="tag">ARCHITECTURE · ÉNERGIE · ENVIRONNEMENT</div>
+      <h1>Imaginer un lycée plus durable.</h1>
+      <p>
+        Étude architecturale et scientifique autour de
+        l'installation de panneaux photovoltaïques
+        au sein de notre établissement.
+      </p>
+    </div>
+
+    <section id="projet">
+      <div class="section-label">01 — PRÉSENTATION</div>
+      <h2>Un projet tourné vers l'avenir.</h2>
+      <p class="intro">
+        Ce dossier présente notre réflexion sur l'intégration
+        de panneaux photovoltaïques dans l'enceinte du lycée.
+        Il rassemble les recherches, les études et les propositions
+        architecturales de notre groupe.
+      </p>
+      <div class="placeholder">
+        Contenu du projet à venir...
+      </div>
+    </section>
+
+    <section id="etudes">
+      <div class="section-label">02 — DOSSIER TECHNIQUE</div>
+      <h2>Les différentes études.</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="number">01 / ARCHITECTURE</div>
+          <h3>Implantation</h3>
+          <p>Plans et intégration des installations.</p>
+        </div>
+        <div class="card">
+          <div class="number">02 / PHYSIQUE</div>
+          <h3>Étude énergétique</h3>
+          <p>Fonctionnement et production électrique.</p>
+        </div>
+        <div class="card">
+          <div class="number">03 / FAISABILITÉ</div>
+          <h3>Analyse du projet</h3>
+          <p>Contraintes, coûts et bénéfices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe">
+      <div class="section-label">03 — ÉQUIPE</div>
+      <h2>À propos du groupe.</h2>
+      <p class="intro">
+        Projet réalisé dans le cadre de l'enseignement scientifique.
+      </p>
+      <div class="placeholder">
+        Membres du groupe et répartition du travail à venir...
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PROJET PHOTOVOLTAÏQUE — DOSSIER ARCHITECTURAL
+  </footer>
+</body>
+</html>
