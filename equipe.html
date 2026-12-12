@@ -9,8 +9,8 @@
 
     body {
       font-family: Arial, sans-serif;
-      color: #26332d;
-      background: #f7f8f5;
+      color: #ebe8e1;
+      background: #000;
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
@@ -22,7 +22,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #e1e6df;
+      border-bottom: 1px solid #22252b;
     }
 
     .logo {
@@ -33,7 +33,7 @@
     }
 
     nav a {
-      color: #34473c;
+      color: #8d929b;
       text-decoration: none;
       margin-left: 24px;
       font-size: 14px;
@@ -42,8 +42,8 @@
       transition: border-color .2s;
     }
 
-    nav a:hover { border-bottom-color: #a9bcae; }
-    nav a.active { border-bottom-color: #58765e; }
+    nav a:hover { border-bottom-color: #d9b25f; }
+    nav a.active { border-bottom-color: #d9b25f; }
 
     /* Zone centrale : "Anis" au milieu de la page */
     main {
@@ -51,7 +51,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #e8eee8;
+      background: linear-gradient(#14161a 1px,transparent 1px) 0 0/64px 64px, linear-gradient(90deg,#14161a 1px,transparent 1px) 0 0/64px 64px, #000;
     }
 
     h1 {
@@ -63,8 +63,9 @@
 
     footer {
       padding: 35px 10%;
-      background: #263b30;
-      color: #e8eee8;
+      background: #000;
+      border-top: 1px solid #22252b;
+      color: #8d929b;
       font-size: 13px;
     }
 
@@ -73,6 +74,9 @@
       nav { text-align: center; }
       nav a { margin: 0 8px; display: inline-block; }
     }
+
+    a { color: inherit; }
+    ::selection { background: #d9b25f; color: #000; }
   </style>
 </head>
 <body>
