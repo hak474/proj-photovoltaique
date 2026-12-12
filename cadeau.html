@@ -23,8 +23,8 @@ p{color:var(--mut)}
 .shake{animation:shake .5s}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-9deg)}80%{transform:rotate(6deg)}}
 .btn{font:inherit;font-weight:600;background:var(--acc);color:#000;border:0;padding:14px 26px;cursor:pointer}
-.arena{position:relative;height:200px;margin-top:20px;border:1px dashed var(--line)}
-.arena .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:left .18s,top .18s}
+.arena{display:flex;align-items:center;justify-content:center;height:200px;margin-top:20px;border:1px dashed var(--line)}
+.btn.run{position:fixed;z-index:10;margin:0;transition:left .15s,top .15s}
 .taunt{min-height:28px;margin-top:14px;color:var(--acc)}
 .bar{height:14px;border:1px solid var(--line);margin:24px 0 10px}
 .bar i{display:block;height:100%;width:0;background:var(--acc)}
@@ -141,15 +141,31 @@ $('gift').onclick=()=>{
   }
 };
 
-/* Étape 2 : le bouton qui fuit (6 esquives, puis il se laisse attraper) */
-const taunts=['Raté !','Trop lent.','Presque…','Haha, non.','Tu chauffes (c’est le soleil).','Bon, d’accord, la dernière.'];
-let dodges=0;
+/* Étape 2 : le bouton qui fuit sur toute la page (10 esquives, puis il se laisse attraper) */
+const taunts=['Raté !','Trop lent.','Presque…','Haha, non.','Tu chauffes (c’est le soleil).','Même pas en rêve.','Tu cours après un bouton, là.','Encore raté.','Ok, il se fatigue…','Bon, d’accord, la dernière.'];
+let dodges=0, lastDodge=0;
 function dodge(e){
   if(dodges>=taunts.length) return;
   e.preventDefault();
-  const a=$('arena'), b=$('claim');
-  b.style.left=(15+Math.random()*70)+'%';
-  b.style.top=(18+Math.random()*64)+'%';
+  const now=Date.now();
+  if(now-lastDodge<250) return;      // évite de compter 2 esquives sur un seul toucher
+  lastDodge=now;
+
+  const b=$('claim');
+  if(!b.classList.contains('run')){  // 1re esquive : on le détache de l'arène
+    const r=b.getBoundingClientRect();
+    b.style.left=r.left+'px'; b.style.top=r.top+'px';
+    b.classList.add('run');
+  }
+  const w=b.offsetWidth, h=b.offsetHeight, m=12;
+  const cx=parseFloat(b.style.left), cy=parseFloat(b.style.top);
+  let x,y,tries=0;
+  do{                                 // il va toujours assez loin de sa position actuelle
+    x=m+Math.random()*(innerWidth-w-2*m);
+    y=m+Math.random()*(innerHeight-h-2*m);
+  }while(Math.hypot(x-cx,y-cy)<200 && ++tries<20);
+  b.style.left=x+'px'; b.style.top=y+'px';
+
   $('taunt').textContent=taunts[dodges++];
   if(dodges===taunts.length) $('taunt').textContent='Bon… tu l’as bien mérité. Clique.';
 }
@@ -157,6 +173,7 @@ $('claim').addEventListener('pointerenter',dodge);
 $('claim').addEventListener('pointerdown',dodge);
 $('claim').addEventListener('click',()=>{
   if(dodges<taunts.length) return;
+  $('claim').classList.remove('run');
   show('s3'); install();
 });
 
