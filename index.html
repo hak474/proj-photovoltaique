@@ -11,8 +11,8 @@
 
     body {
       font-family: Arial, sans-serif;
-      color: #26332d;
-      background: #f7f8f5;
+      color: #ebe8e1;
+      background: #000;
       line-height: 1.6;
     }
 
@@ -24,7 +24,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #e1e6df;
+      border-bottom: 1px solid #22252b;
     }
 
     .logo {
@@ -35,7 +35,7 @@
     }
 
     nav a {
-      color: #34473c;
+      color: #8d929b;
       text-decoration: none;
       margin-left: 24px;
       font-size: 14px;
@@ -44,8 +44,8 @@
       transition: border-color .2s;
     }
 
-    nav a:hover { border-bottom-color: #a9bcae; }
-    nav a.active { border-bottom-color: #58765e; }
+    nav a:hover { border-bottom-color: #d9b25f; }
+    nav a.active { border-bottom-color: #d9b25f; }
 
     /* ---------- Bannière ---------- */
     .hero {
@@ -54,18 +54,18 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: #e8eee8;
+      background: linear-gradient(#14161a 1px,transparent 1px) 0 0/64px 64px, linear-gradient(90deg,#14161a 1px,transparent 1px) 0 0/64px 64px, #000;
     }
 
     /* Photo de fond (optionnelle) : ajouter class="hero hero-image" */
     .hero-image {
       background:
-        linear-gradient(rgba(232, 238, 232, .88), rgba(232, 238, 232, .88)),
+        linear-gradient(rgba(0, 0, 0, .8), rgba(0, 0, 0, .8)),
         url("images/lycee.jpg") center / cover no-repeat;
     }
 
     .tag {
-      color: #58765e;
+      color: #d9b25f;
       letter-spacing: 3px;
       font-size: 12px;
       margin-bottom: 24px;
@@ -82,7 +82,7 @@
     .hero p {
       max-width: 560px;
       margin-top: 25px;
-      color: #647168;
+      color: #8d929b;
       font-size: 17px;
     }
 
@@ -90,7 +90,7 @@
     section { padding: 85px 10%; }
 
     .section-label {
-      color: #718675;
+      color: #8d929b;
       font-size: 12px;
       letter-spacing: 2px;
       margin-bottom: 15px;
@@ -110,7 +110,7 @@
       margin: 40px 0 12px;
     }
 
-    .intro { max-width: 650px; color: #68746c; }
+    .intro { max-width: 650px; color: #8d929b; }
     section p { max-width: 720px; margin-bottom: 16px; }
 
     /* ---------- Cartes ---------- */
@@ -122,15 +122,15 @@
     }
 
     .card {
-      background: white;
+      background: #14161a;
       padding: 30px;
-      border: 1px solid #e5e9e3;
+      border: 1px solid #22252b;
       min-height: 175px;
     }
 
-    .number { color: #849987; font-size: 13px; }
+    .number { color: #d9b25f; font-size: 13px; }
     .card h3 { margin: 15px 0 8px; font-size: 18px; font-family: Arial, sans-serif; font-weight: bold; }
-    .card p { color: #788078; font-size: 14px; margin: 0; }
+    .card p { color: #8d929b; font-size: 14px; margin: 0; }
 
     a.card {
       display: block;
@@ -139,12 +139,12 @@
       transition: transform .2s, border-color .2s;
     }
 
-    a.card:hover { transform: translateY(-3px); border-color: #849987; }
+    a.card:hover { transform: translateY(-3px); border-color: #d9b25f; }
 
     /* ---------- Images ---------- */
     .figure { margin: 35px 0; }
-    .figure img { width: 100%; border: 1px solid #e5e9e3; }
-    .figure figcaption { font-size: 13px; color: #788078; margin-top: 8px; }
+    .figure img { width: 100%; border: 1px solid #22252b; }
+    .figure figcaption { font-size: 13px; color: #8d929b; margin-top: 8px; }
 
     .gallery {
       display: grid;
@@ -157,7 +157,7 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      border: 1px solid #e5e9e3;
+      border: 1px solid #22252b;
     }
 
     .split {
@@ -170,23 +170,24 @@
 
     /* ---------- Tableaux ---------- */
     .table-wrap { overflow-x: auto; margin-top: 30px; }
-    table { width: 100%; border-collapse: collapse; background: white; font-size: 14px; }
-    th, td { padding: 12px 16px; text-align: left; border: 1px solid #e5e9e3; }
-    th { background: #eef1ec; color: #34473c; }
+    table { width: 100%; border-collapse: collapse; background: #14161a; font-size: 14px; }
+    th, td { padding: 12px 16px; text-align: left; border: 1px solid #22252b; }
+    th { background: #14161a; color: #8d929b; }
 
     /* ---------- Divers ---------- */
     .placeholder {
       margin-top: 35px;
       padding: 30px;
-      background: #eef1ec;
-      color: #788078;
+      background: #14161a;
+      color: #8d929b;
       font-size: 14px;
     }
 
     footer {
       padding: 35px 10%;
-      background: #263b30;
-      color: #e8eee8;
+      background: #000;
+      border-top: 1px solid #22252b;
+      color: #8d929b;
       font-size: 13px;
     }
 
@@ -202,6 +203,10 @@
       .hero { padding: 80px 8%; }
       section { padding: 60px 8%; }
     }
+
+    a { color: inherit; }
+    section p a { color: #d9b25f; }
+    ::selection { background: #d9b25f; color: #000; }
   </style>
 </head>
 <body>
