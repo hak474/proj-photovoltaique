@@ -7,54 +7,187 @@
 <style>
 :root{--bg:#000;--text:#ebe8e1;--mut:#8d929b;--line:#22252b;--grid:#14161a;--acc:#d9b25f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:16px/1.65 system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{font:16px/1.65 system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 8%;border-bottom:1px solid var(--line)}
 .logo{font-weight:700;letter-spacing:2px;text-decoration:none}
 nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-size:14px;padding-bottom:4px;border-bottom:2px solid transparent}
-nav a:hover,nav a.active{color:var(--text);border-color:var(--acc)}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:90px 8%;border-bottom:1px solid var(--line);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/64px 64px}
-h1{font:400 clamp(40px,7vw,84px)/1.05 Georgia,serif;max-width:12ch}
-.hero p{color:var(--mut);max-width:46ch;margin-top:22px}
-.gift{font-size:clamp(72px,12vw,150px);line-height:1;text-decoration:none;padding:28px;border:1px solid var(--line);background:var(--bg);transition:transform .25s,border-color .25s}
-.gift:hover{transform:rotate(-8deg) scale(1.08);border-color:var(--acc)}
-.row{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:36px 8%;border-bottom:1px solid var(--line)}
-h2{font:400 26px/1.2 Georgia,serif}
-.row p{color:var(--mut);max-width:62ch}
-footer{padding:32px 8%;color:var(--mut);font-size:13px}
-@media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:hover{transform:none}}
-@media(max-width:700px){header{flex-direction:column}nav{text-align:center}nav a{margin:0 9px;display:inline-block}.hero{flex-direction:column-reverse;align-items:flex-start;padding:60px 8%}.row{grid-template-columns:1fr;gap:10px}}
+nav a:hover{color:var(--text);border-color:var(--acc)}
+main{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 6%;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/64px 64px}
+.stage{display:none;max-width:640px;width:100%}
+.stage.on{display:block}
+h1{font:400 clamp(30px,5vw,54px)/1.1 Georgia,serif;margin-bottom:14px}
+p{color:var(--mut)}
+.gift{font-size:clamp(110px,26vw,220px);line-height:1;background:none;border:0;cursor:pointer;display:block;margin:0 auto 20px;filter:drop-shadow(0 0 30px #d9b25f55)}
+.gift:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-9deg)}80%{transform:rotate(6deg)}}
+.btn{font:inherit;font-weight:600;background:var(--acc);color:#000;border:0;padding:14px 26px;cursor:pointer}
+.arena{position:relative;height:200px;margin-top:20px;border:1px dashed var(--line)}
+.arena .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:left .18s,top .18s}
+.taunt{min-height:28px;margin-top:14px;color:var(--acc)}
+.bar{height:14px;border:1px solid var(--line);margin:24px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.cert{border:2px solid var(--acc);padding:34px 22px;margin-top:24px;background:#d9b25f0d}
+.cert small{letter-spacing:4px;color:var(--acc)}
+.cert h2{font:400 clamp(28px,5vw,44px)/1.15 Georgia,serif;margin:14px 0}
+input{font:inherit;padding:13px 14px;background:var(--grid);border:1px solid var(--line);color:var(--text);width:min(100%,260px);margin-right:8px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+footer{padding:28px 8%;color:var(--mut);font-size:13px}
+@media(max-width:700px){header{flex-direction:column}nav{text-align:center}nav a{margin:0 9px;display:inline-block}input{margin:0 0 10px}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="index.html">PROJET / ÉNERGIE</a>
   <nav>
-      <a href="projet.html">Le projet</a>
-      <a href="implantation.html">Implantation</a>
-      <a href="energie.html">Énergie</a>
-      <a href="faisabilite.html">Faisabilité</a>
-      <a href="equipe.html">L'équipe</a>
+    <a href="projet.html">Le projet</a>
+    <a href="implantation.html">Implantation</a>
+    <a href="energie.html">Énergie</a>
+    <a href="faisabilite.html">Faisabilité</a>
+    <a href="equipe.html">L’équipe</a>
   </nav>
 </header>
+
 <main>
-  <div class="hero">
-    <div>
-      <h1>Surprise !</h1>
-      <p>Tu as trouvé le cadeau. Cette page est à toi : ajoute ici ce que tu veux.</p>
-    </div>
-    <span class="gift" aria-hidden="true">🎉</span>
+  <!-- Étape 1 : le cadeau -->
+  <div class="stage on" id="s1">
+    <button class="gift" id="gift" aria-label="Ouvrir le cadeau">🎁</button>
+    <h1 id="t1">Ne l’ouvre surtout pas.</h1>
+    <p id="p1">Sérieusement. Il ne s’est rien passé de bien la dernière fois.</p>
   </div>
-  <section class="row">
-    <h2>Ton message</h2>
-    <p>Remplace ce texte par ton message, une image ou un lien.</p>
-  </section>
-  <section class="row">
-    <h2>Retour</h2>
-    <p>Utilise le menu en haut pour revenir au reste du site.</p>
-  </section>
+
+  <!-- Étape 2 : le faux prix -->
+  <div class="stage" id="s2">
+    <h1>🎉 FÉLICITATIONS !</h1>
+    <p>Tu es le <b style="color:var(--text)">1 000 000<sup>e</sup> visiteur</b> du site Projet / Énergie.<br>Tu as gagné un prix incroyable.</p>
+    <div class="arena" id="arena"><button class="btn" id="claim">RÉCLAMER MON PRIX</button></div>
+    <div class="taunt" id="taunt"></div>
+  </div>
+
+  <!-- Étape 3 : installation -->
+  <div class="stage" id="s3">
+    <h1 id="t3">Installation de ton prix…</h1>
+    <div class="bar"><i id="fill"></i></div>
+    <p id="p3">Pose des panneaux sur le toit du lycée…</p>
+  </div>
+
+  <!-- Étape 4 : certificat -->
+  <div class="stage" id="s4">
+    <h1>Bon, le vrai cadeau, c’est ça.</h1>
+    <p>Écris ton prénom pour recevoir ton certificat officiel.</p>
+    <p style="margin-top:18px"><input id="name" placeholder="Ton prénom" maxlength="24" autocomplete="off"><button class="btn" id="make">Générer</button></p>
+    <div class="cert" id="cert" hidden>
+      <small>CERTIFICAT OFFICIEL</small>
+      <h2>Ingénieur·e solaire <span id="who"></span></h2>
+      <p>a ouvert un cadeau malgré trois avertissements clairs,<br>poursuivi un bouton qui fuyait,<br>et attendu 4 secondes une installation qui n’existe pas.</p>
+      <p style="margin-top:16px;color:var(--text)">Fait le <span id="date"></span> · Valeur : inestimable (et nulle)</p>
+    </div>
+    <p style="margin-top:24px"><a href="index.html">← Retour au site</a> · <a href="cadeau.html">Rejouer</a></p>
+  </div>
 </main>
+
+<canvas id="fx"></canvas>
 <footer>Projet photovoltaïque — dossier architectural</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show = id => { document.querySelectorAll('.stage').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
+
+/* Petite fanfare synthétique (sans fichier audio) */
+function fanfare(){
+  try{
+    const a = new (window.AudioContext || window.webkitAudioContext)();
+    [523,659,784,1047,784,1047].forEach((f,i)=>{
+      const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+i*.13;
+      o.type='square'; o.frequency.value=f;
+      g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.12);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+.13);
+    });
+  }catch(e){}
+}
+
+/* Confettis */
+function confetti(){
+  if(calm) return;
+  const c=$('fx'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#d9b25f','#ebe8e1','#f2d58a','#8d929b','#ff6b6b','#6bd6ff'];
+  const p=Array.from({length:170},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:-Math.random()*15-3,s:5+Math.random()*7,r:Math.random()*6,c:cols[Math.random()*cols.length|0]}));
+  let n=0;
+  (function f(){
+    x.clearRect(0,0,c.width,c.height);
+    p.forEach(q=>{q.vy+=.28;q.x+=q.vx;q.y+=q.vy;q.r+=.2;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore();});
+    if(++n<200) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+/* Étape 1 : il faut insister 3 fois */
+const warns=[
+  ['Je t’ai dit de pas l’ouvrir…','Tu fais quoi, là ?'],
+  ['Dernier avertissement.','Tu peux encore partir. Le menu est en haut.'],
+  ['Bon. T’as voulu.','Allez, ouvre-le.']
+];
+let clicks=0;
+$('gift').onclick=()=>{
+  const g=$('gift');
+  if(clicks<3){
+    g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+    [$('t1').textContent,$('p1').textContent]=warns[clicks];
+    clicks++;
+  } else {
+    show('s2'); confetti(); fanfare();
+  }
+};
+
+/* Étape 2 : le bouton qui fuit (6 esquives, puis il se laisse attraper) */
+const taunts=['Raté !','Trop lent.','Presque…','Haha, non.','Tu chauffes (c’est le soleil).','Bon, d’accord, la dernière.'];
+let dodges=0;
+function dodge(e){
+  if(dodges>=taunts.length) return;
+  e.preventDefault();
+  const a=$('arena'), b=$('claim');
+  b.style.left=(15+Math.random()*70)+'%';
+  b.style.top=(18+Math.random()*64)+'%';
+  $('taunt').textContent=taunts[dodges++];
+  if(dodges===taunts.length) $('taunt').textContent='Bon… tu l’as bien mérité. Clique.';
+}
+$('claim').addEventListener('pointerenter',dodge);
+$('claim').addEventListener('pointerdown',dodge);
+$('claim').addEventListener('click',()=>{
+  if(dodges<taunts.length) return;
+  show('s3'); install();
+});
+
+/* Étape 3 : fausse installation */
+function install(){
+  const steps=[
+    [15,'Pose des panneaux sur le toit du lycée…'],
+    [40,'Inclinaison à 47°… ✔'],
+    [68,'Calcul de 783,7 m² de panneaux… ✔'],
+    [92,'Raccordement au réseau…'],
+    [99,'Erreur : ton prix n’existe pas. 🤡']
+  ];
+  let i=0;
+  const t=setInterval(()=>{
+    if(i>=steps.length){clearInterval(t);setTimeout(()=>{show('s4');confetti();fanfare();},1400);return;}
+    $('fill').style.width=steps[i][0]+'%';
+    $('fill').style.transition='width .6s';
+    $('p3').textContent=steps[i][1];
+    i++;
+  },800);
+}
+
+/* Étape 4 : certificat */
+$('make').onclick=()=>{
+  const n=$('name').value.trim()||'Anonyme';
+  $('who').textContent=n;
+  $('date').textContent=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  $('cert').hidden=false;
+  confetti();
+};
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')$('make').click();});
+</script>
 </body>
 </html>
