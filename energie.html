@@ -25,6 +25,13 @@ h2{font:400 26px/1.2 Georgia,serif}
 footer{padding:32px 8%;color:var(--mut);font-size:13px}
 @media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:hover{transform:none}}
 @media(max-width:700px){header{flex-direction:column}nav{text-align:center}nav a{margin:0 9px;display:inline-block}.hero{flex-direction:column-reverse;align-items:flex-start;padding:60px 8%}.row{grid-template-columns:1fr;gap:10px}}
+
+.row>div>*+*{margin-top:14px}.row h3{font:600 15px/1.3 system-ui,Arial,sans-serif;color:var(--text);margin-top:26px}.row>div>h3:first-child{margin-top:0}
+.row ul{color:var(--mut);padding-left:20px;max-width:62ch}.row li{margin-top:6px}.row b{color:var(--text);font-weight:600}
+.row .note{border-left:2px solid var(--acc);padding-left:16px}.row .eq{font:17px Georgia,serif;color:var(--acc)}
+.row figure{max-width:560px}.row figure img{width:100%;height:auto;border:1px solid var(--line);display:block}.row figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.tw{overflow-x:auto}.row table{width:100%;border-collapse:collapse;font-size:14px;color:var(--mut)}.row th,.row td{padding:9px 12px;border:1px solid var(--line);text-align:left}.row th{color:var(--text);background:var(--grid);font-weight:600}.row td.n,.row th.n{text-align:right;white-space:nowrap}
+.row caption{caption-side:bottom;text-align:left;font-size:13px;padding-top:6px}
 </style>
 </head>
 <body>
@@ -47,16 +54,34 @@ footer{padding:32px 8%;color:var(--mut);font-size:13px}
     <a class="gift" href="cadeau.html" aria-label="Ouvrir le cadeau">🎁</a>
   </div>
   <section class="row">
-    <h2>Fonctionnement</h2>
-    <p>À compléter : principe de l'effet photovoltaïque et composants de l'installation.</p>
+    <h2>Inclinaison des panneaux</h2>
+    <div>
+<p>La trajectoire apparente du Soleil à Saint-Étienne donne l’angle <b>h</b> entre les rayons solaires et le sol lorsque le Soleil est au plus haut.</p><div class="tw"><table><caption>Angles lus sur le graphique du Doc. 2</caption><tr><th>Période</th><th class=n>Angle h (°)</th><th class=n>Inclinaison i = 90° − h (°)</th></tr><tr><td>Janvier (21 janv.)</td><td class=n>23</td><td class=n>67</td></tr><tr><td>Mai (21 mai)</td><td class=n>63</td><td class=n>27</td></tr></table></div><h3>Justification de i = 90° − h</h3><p>Le rayon solaire, le sol et le panneau forment un triangle. Les rayons sont perpendiculaires au panneau lorsque celui-ci reçoit le maximum d’énergie : la normale au panneau fait alors l’angle h avec le sol. Le panneau, perpendiculaire à sa normale, est donc incliné de i = 90° − h par rapport au sol.</p><h3>Inclinaison moyenne</h3><p class="eq">i moyen = (67° + 27°) / 2 = 47°</p><p>Cette valeur est supérieure aux 35° préconisés en France. L’écart s’explique par le fait que les 35° sont un compromis sur l’année et pour tout le territoire : ils favorisent les mois d’été, où la production est la plus forte, limitent l’ombre portée entre les rangées de panneaux et réduisent la prise au vent de la structure.</p>
+    </div>
+  </section>
+  <section class="row">
+    <h2>Surface de panneaux</h2>
+    <div>
+<p>En supposant chaque panneau hors de l’ombre des autres : cos i = S_panneaux / S_toit.</p><p class="eq">S_panneaux = 1 149,12 × cos(47°) = 1 149,12 × 0,682 ≈ 783,7 m²</p>
+    </div>
+  </section>
+  <section class="row">
+    <h2>Énergie solaire reçue</h2>
+    <div>
+<p>La carte d’ensoleillement (Doc. 4) donne pour Saint-Étienne une puissance surfacique moyenne <b>P_s ≈ 150 W·m⁻²</b>. Durée sur une année : Δt = 365 × 24 × 3600 = 3,15·10⁷ s.</p><div class="tw"><table><caption>Énergie solaire reçue chaque année par le toit</caption><tr><th>Grandeur</th><th class=n>Valeur</th><th class=n>Unité</th></tr><tr><td>E = P_s × S_toit × Δt</td><td class=n>5,44·10¹²</td><td class=n>J</td></tr><tr><td>Conversion (÷ 3,6·10⁹)</td><td class=n>1 509,9</td><td class=n>MWh</td></tr></table></div>
+    </div>
   </section>
   <section class="row">
     <h2>Production estimée</h2>
-    <p>À compléter : puissance installée, ensoleillement local et production annuelle en kWh.</p>
+    <div>
+<p>Électricité produite = rendement × énergie solaire reçue.</p><div class="tw"><table><caption>Production selon la technologie</caption><tr><th></th><th class=n>Polycristallin</th><th class=n>Monocristallin</th></tr><tr><td>Rendement</td><td class=n>13 %</td><td class=n>20 %</td></tr><tr><td>Électricité produite par an</td><td class=n>196,3 MWh</td><td class=n>302,0 MWh</td></tr><tr><td>Part de la consommation couverte</td><td class=n>42,5 %</td><td class=n>65,4 %</td></tr></table></div>
+    </div>
   </section>
   <section class="row">
-    <h2>Consommation du lycée</h2>
-    <p>À compléter : part de la consommation que l'installation pourrait couvrir.</p>
+    <h2>Dimensionnement théorique</h2>
+    <div>
+<p>Pour produire les 462 MWh consommés chaque année : un mètre carré reçoit 150 × 8 760 h ≈ 1,314 MWh par an.</p><div class="tw"><table><caption>Surface nécessaire pour couvrir 100 % de la consommation</caption><tr><th></th><th class=n>Polycristallin</th><th class=n>Monocristallin</th></tr><tr><td>Production par m² et par an</td><td class=n>0,171 MWh</td><td class=n>0,263 MWh</td></tr><tr><td>Surface théorique nécessaire</td><td class=n>2 705 m²</td><td class=n>1 758 m²</td></tr></table></div><p class="note">Ces surfaces sont très supérieures à celle du toit étudié (1 149,12 m²). Un seul toit ne suffit donc pas : l’installation ne couvrira qu’une partie des besoins. Il faudrait équiper plusieurs bâtiments, ou accepter une couverture partielle, et agir aussi sur la réduction de la consommation.</p>
+    </div>
   </section>
 </main>
 <footer>Projet photovoltaïque — dossier architectural</footer>

@@ -25,6 +25,13 @@ h2{font:400 26px/1.2 Georgia,serif}
 footer{padding:32px 8%;color:var(--mut);font-size:13px}
 @media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:hover{transform:none}}
 @media(max-width:700px){header{flex-direction:column}nav{text-align:center}nav a{margin:0 9px;display:inline-block}.hero{flex-direction:column-reverse;align-items:flex-start;padding:60px 8%}.row{grid-template-columns:1fr;gap:10px}}
+
+.row>div>*+*{margin-top:14px}.row h3{font:600 15px/1.3 system-ui,Arial,sans-serif;color:var(--text);margin-top:26px}.row>div>h3:first-child{margin-top:0}
+.row ul{color:var(--mut);padding-left:20px;max-width:62ch}.row li{margin-top:6px}.row b{color:var(--text);font-weight:600}
+.row .note{border-left:2px solid var(--acc);padding-left:16px}.row .eq{font:17px Georgia,serif;color:var(--acc)}
+.row figure{max-width:560px}.row figure img{width:100%;height:auto;border:1px solid var(--line);display:block}.row figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.tw{overflow-x:auto}.row table{width:100%;border-collapse:collapse;font-size:14px;color:var(--mut)}.row th,.row td{padding:9px 12px;border:1px solid var(--line);text-align:left}.row th{color:var(--text);background:var(--grid);font-weight:600}.row td.n,.row th.n{text-align:right;white-space:nowrap}
+.row caption{caption-side:bottom;text-align:left;font-size:13px;padding-top:6px}
 </style>
 </head>
 <body>
@@ -48,15 +55,27 @@ footer{padding:32px 8%;color:var(--mut);font-size:13px}
   </div>
   <section class="row">
     <h2>Contexte</h2>
-    <p>À compléter : pourquoi ce projet, et quel est l'état énergétique actuel du lycée ?</p>
+    <div>
+<p>L’établissement Saint Michel souhaite réduire sa facture d’électricité en installant des panneaux photovoltaïques sur le toit de certains de ses bâtiments. L’objectif est d’autoconsommer directement l’électricité produite.</p>
+    </div>
   </section>
   <section class="row">
-    <h2>Objectifs</h2>
-    <p>À compléter : ce que le projet doit apporter (production, économies, image du lycée).</p>
+    <h2>Problématique</h2>
+    <div>
+<p class="note"><b>Quelles économies le lycée peut-il espérer réaliser ?</b></p>
+    </div>
+  </section>
+  <section class="row">
+    <h2>Données de départ</h2>
+    <div>
+<ul><li>Tarif négocié par la région en 2026 : <b>170 € par MWh</b></li><li>Consommation électrique prévisionnelle du lycée en 2026 : <b>462 MWh</b></li><li>Relation entre puissance et énergie : <span class="eq">E = P × Δt</span> (E en J, P en W, Δt en s)</li><li>1 MWh = 3,6·10⁹ J</li></ul>
+    </div>
   </section>
   <section class="row">
     <h2>Méthode</h2>
-    <p>À compléter : les étapes de travail du groupe et les sources utilisées.</p>
+    <div>
+<p>Choix du bâtiment et mesure de sa toiture sur Google Earth, calcul de l’inclinaison des panneaux, estimation de l’énergie solaire reçue, puis comparaison de deux technologies (silicium polycristallin et monocristallin) avec devis, amortissement et dimensionnement théorique.</p>
+    </div>
   </section>
 </main>
 <footer>Projet photovoltaïque — dossier architectural</footer>

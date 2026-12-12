@@ -25,6 +25,13 @@ h2{font:400 26px/1.2 Georgia,serif}
 footer{padding:32px 8%;color:var(--mut);font-size:13px}
 @media(prefers-reduced-motion:reduce){.gift{transition:none}.gift:hover{transform:none}}
 @media(max-width:700px){header{flex-direction:column}nav{text-align:center}nav a{margin:0 9px;display:inline-block}.hero{flex-direction:column-reverse;align-items:flex-start;padding:60px 8%}.row{grid-template-columns:1fr;gap:10px}}
+
+.row>div>*+*{margin-top:14px}.row h3{font:600 15px/1.3 system-ui,Arial,sans-serif;color:var(--text);margin-top:26px}.row>div>h3:first-child{margin-top:0}
+.row ul{color:var(--mut);padding-left:20px;max-width:62ch}.row li{margin-top:6px}.row b{color:var(--text);font-weight:600}
+.row .note{border-left:2px solid var(--acc);padding-left:16px}.row .eq{font:17px Georgia,serif;color:var(--acc)}
+.row figure{max-width:560px}.row figure img{width:100%;height:auto;border:1px solid var(--line);display:block}.row figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.tw{overflow-x:auto}.row table{width:100%;border-collapse:collapse;font-size:14px;color:var(--mut)}.row th,.row td{padding:9px 12px;border:1px solid var(--line);text-align:left}.row th{color:var(--text);background:var(--grid);font-weight:600}.row td.n,.row th.n{text-align:right;white-space:nowrap}
+.row caption{caption-side:bottom;text-align:left;font-size:13px;padding-top:6px}
 </style>
 </head>
 <body>
@@ -47,16 +54,34 @@ footer{padding:32px 8%;color:var(--mut);font-size:13px}
     <a class="gift" href="cadeau.html" aria-label="Ouvrir le cadeau">🎁</a>
   </div>
   <section class="row">
-    <h2>Le site</h2>
-    <p>À compléter : description du lycée et des surfaces disponibles (toitures, parkings, cour).</p>
+    <h2>Critères de choix</h2>
+    <div>
+<p>Le bâtiment retenu doit permettre une production optimale. Trois critères ont été examinés :</p><ul><li><b>Orientation</b> : une toiture orientée plein sud reçoit le plus d’énergie sur l’année.</li><li><b>Ombrage</b> : absence d’arbres ou de bâtiments voisins plus hauts.</li><li><b>Surface</b> : toit plat ou peu incliné, de grande superficie et dégagé.</li></ul><figure><img src="images/fig1-batiment.jpg" alt="Vue satellite de l’enceinte, bâtiment retenu entouré" loading="lazy"><figcaption>Figure 1 – Bâtiment retenu (entouré) dans l’enceinte de l’établissement – source : Google Earth</figcaption></figure>
+    </div>
+  </section>
+  <section class="row">
+    <h2>Le bâtiment retenu</h2>
+    <div>
+<p>Le bâtiment au toit plat clair, situé dans la partie arrière de l’enceinte.</p><p><b>Justification :</b> c’est la plus grande toiture plate du complexe, ce qui permet d’installer des rangées de panneaux à l’inclinaison optimale, contrairement aux toits de tuiles à pans inclinés. Elle est dégagée de bâtiments voisins plus hauts. Seuls des arbres en bordure peuvent créer un ombrage partiel, à surveiller.</p><figure><img src="images/lycee.jpg" alt="Photo du bâtiment" loading="lazy"><figcaption>Photo du bâtiment</figcaption></figure>
+    </div>
+  </section>
+  <section class="row">
+    <h2>Surface disponible</h2>
+    <div>
+<p>La surface du toit a été mesurée avec l’outil de mesure de Google Earth, en suivant le contour de la grande toiture claire et en excluant le bâtiment voisin.</p><figure><img src="images/fig2-toiture.jpg" alt="Zoom sur la toiture retenue" loading="lazy"><figcaption>Figure 2 – Zoom sur la toiture retenue – source : Google Earth</figcaption></figure><p class="note"><b>S_toit = 1 149,12 m²</b> (périmètre : 161,48 m)</p><p>Localisation : 45°25′49,76″ N ; 4°23′57,05″ E (coordonnées relevées dans Google Earth). Elles situent le toit mais ne déterminent pas à elles seules son exposition.</p>
+    </div>
   </section>
   <section class="row">
     <h2>Orientation</h2>
-    <p>À compléter : exposition, inclinaison et ombres portées sur les zones étudiées.</p>
+    <div>
+<p>La toiture est plate : l’orientation des panneaux peut être choisie indépendamment de celle du bâtiment. L’hypothèse retenue est une orientation vers le <b>sud géographique (azimut 180°)</b>, à confirmer lors de l’étude technique.</p><p>La boussole de Google Earth sert à repérer le nord et à lire l’orientation de la vue, mais ne mesure pas à elle seule l’exposition de la toiture.</p><figure><img src="images/fig4-boussole.jpg" alt="Vue satellite du toit avec la boussole" loading="lazy"><figcaption>Vue satellite du toit avec la boussole Google Earth visible – source : capture Google Earth</figcaption></figure>
+    </div>
   </section>
   <section class="row">
-    <h2>Plans</h2>
-    <p>À compléter : plans et schémas d'implantation. Ajoute-les avec une balise img depuis le dossier images.</p>
+    <h2>Ombrages</h2>
+    <div>
+<p>La toiture claire est entourée d’arbres sur une partie de son pourtour : risque d’ombre, à valider par une étude des ombrages.</p><figure><img src="images/fig5-vue3d.jpg" alt="Vue 3D du bâtiment et de ses arbres" loading="lazy"><figcaption>Vue 3D – source : Google Earth</figcaption></figure>
+    </div>
   </section>
 </main>
 <footer>Projet photovoltaïque — dossier architectural</footer>
